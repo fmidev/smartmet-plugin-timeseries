@@ -284,19 +284,16 @@ void fill_table(const Query& query, TS::OutputData& outputData, Spine::Table& ta
 
     std::string locationName(outputData[0].first);
 
-    // At first check whether observations exist and put them at begin of result set when found
-    auto it = outputData.begin();
-    if (it->first == "_obs_")
-    {
-      add_data_to_table(query.poptions.parameters(), tf, it->second, startRow);
-      it++;
-    }
-
-    // Make index for locations to speed up the search (exclude observations when found from index)
+    // At first put the observations at the begin of the result set. There may be several
+    // blocks of them: one for the stations and one for each area, and for each producer.
+    // The rest are indexed by location to speed up the search.
     std::multimap<std::string, TS::OutputData::const_iterator> locationIndex;
-    for (; it != outputData.end(); ++it)
+    for (auto it = outputData.begin(); it != outputData.end(); ++it)
     {
-      locationIndex.emplace(it->first, it);
+      if (it->first == "_obs_")
+        add_data_to_table(query.poptions.parameters(), tf, it->second, startRow);
+      else
+        locationIndex.emplace(it->first, it);
     }
 
     // iterate locations
