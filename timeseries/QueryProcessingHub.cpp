@@ -308,7 +308,10 @@ void fetch_static_location_values(const Query& query,
 
         if (loc->type == Spine::Location::Path || loc->type == Spine::Location::Area)
         {
-          loc = get_location_for_area(tloc, geometryStorage, query.language, geoEngine);
+          // A path given as coordinates is not in the geometry storage: its extent is
+          // known only from its points
+          NFmiSvgPath svgPath;
+          loc = get_location_for_area(tloc, geometryStorage, query.language, geoEngine, &svgPath);
         }
         else if (loc->type == Spine::Location::Wkt)
           loc = query.wktGeometries.getLocation(tloc.loc->name);

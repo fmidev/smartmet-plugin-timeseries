@@ -1,0 +1,1 @@
+GET /timeseries?path=24.94,60.17,22.27,60.45,23.76,61.50&precision=double&param=name,longitude,latitude HTTP/1.0
