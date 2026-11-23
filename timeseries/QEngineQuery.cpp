@@ -969,8 +969,11 @@ Spine::LocationList QEngineQuery::getLocationListForPath(const Query& theQuery,
         std::list<NFmiSvgPath> svgList = theQuery.wktGeometries.getSvgPaths(place);
         for (const auto& svg : svgList)
         {
-          Spine::LocationList ll =
-              get_location_list(svg, theTLoc.tag, theQuery.step, theState.getGeoEngine());
+          Spine::LocationList ll = get_location_list(svg,
+                                                     theTLoc.tag,
+                                                     theQuery.step,
+                                                     theState.getGeoEngine(),
+                                                     itsPlugin.itsConfig.requestLimits());
           if (!ll.empty())
             llist.insert(llist.end(), ll.begin(), ll.end());
         }
@@ -982,12 +985,20 @@ Spine::LocationList QEngineQuery::getLocationListForPath(const Query& theQuery,
       else if (geomType == wkbLineString)
       {
         // For LineString svgPath has been extracted earlier
-        llist = get_location_list(svgPath, theTLoc.tag, theQuery.step, theState.getGeoEngine());
+        llist = get_location_list(svgPath,
+                                  theTLoc.tag,
+                                  theQuery.step,
+                                  theState.getGeoEngine(),
+                                  itsPlugin.itsConfig.requestLimits());
       }
     }
     else
     {
-      llist = get_location_list(svgPath, theTLoc.tag, theQuery.step, theState.getGeoEngine());
+      llist = get_location_list(svgPath,
+                                theTLoc.tag,
+                                theQuery.step,
+                                theState.getGeoEngine(),
+                                itsPlugin.itsConfig.requestLimits());
     }
 
     return llist;

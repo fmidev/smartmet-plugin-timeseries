@@ -250,11 +250,20 @@ void get_svg_path(const Spine::TaggedLocation& tloc,
 Spine::LocationList get_location_list(const NFmiSvgPath& thePath,
                                       const std::string& thePathName,
                                       const double& stepInKm,
-                                      const Engine::Geonames::Engine& geonames)
+                                      const Engine::Geonames::Engine& geonames,
+                                      const TS::RequestLimits& requestLimits)
 {
   try
   {
     Spine::LocationList locationList;
+
+    // The limit is checked while the path is expanded: a long path with a short step
+    // would otherwise use all the memory before the caller can check the result
+    const auto check_limit = [&locationList, &requestLimits]()
+    {
+      TS::check_request_limit(
+          requestLimits, locationList.size(), TS::RequestLimitMember::LOCATIONS);
+    };
 
     double step = stepInKm;
     step = std::max(step, 0.01);
@@ -326,11 +335,13 @@ Spine::LocationList get_location_list(const NFmiSvgPath& thePath,
             intermediatePoint = destination_point(from, to, step);
             locationList.push_back(Spine::LocationPtr(new Spine::Location(
                 intermediatePoint.first, intermediatePoint.second, thePathName, theTimezone)));
+            check_limit();
             from = intermediatePoint;
           }
           leftoverDistanceKmFromPreviousLeg = distance_in_kilometers(from, to);
         }
       }
+      check_limit();
       from = to;
     }
 

@@ -1,6 +1,8 @@
 #pragma once
 
 #include <spine/Location.h>
+#include <timeseries/RequestLimits.h>
+#include <timeseries/TimeSeriesInclude.h>
 #include <memory>
 #include <ogr_geometry.h>
 #include <string>
@@ -41,7 +43,8 @@ void get_svg_path(const Spine::TaggedLocation& tloc,
 Spine::LocationList get_location_list(const NFmiSvgPath& thePath,
                                       const std::string& thePathName,
                                       const double& stepInKm,
-                                      const Engine::Geonames::Engine& geonames);
+                                      const Engine::Geonames::Engine& geonames,
+                                      const TS::RequestLimits& requestLimits);
 
 std::string get_location_id(const Spine::LocationPtr& loc);
 

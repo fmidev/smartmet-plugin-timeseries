@@ -98,9 +98,12 @@ void GridEngineQuery::getWktLocationDefinition(Spine::LocationPtr& loc,
     std::list<NFmiSvgPath> svgList = query.wktGeometries.getSvgPaths(tloc.loc->name);
     for (const auto& svg : svgList)
     {
-      append_location_points(
-          polygonPoints,
-          get_location_list(svg, tloc.tag, query.step, *itsPlugin.itsEngines.geoEngine));
+      append_location_points(polygonPoints,
+                             get_location_list(svg,
+                                               tloc.tag,
+                                               query.step,
+                                               *itsPlugin.itsEngines.geoEngine,
+                                               itsPlugin.itsConfig.requestLimits()));
     }
     polygonPath.push_back(polygonPoints);
   }
@@ -115,9 +118,12 @@ void GridEngineQuery::getWktLocationDefinition(Spine::LocationPtr& loc,
     NFmiSvgPath svgPath;
     svgPath = query.wktGeometries.getSvgPath(tloc.loc->name);
     T::Coordinate_vec polygonPoints;
-    append_location_points(
-        polygonPoints,
-        get_location_list(svgPath, tloc.tag, query.step, *itsPlugin.itsEngines.geoEngine));
+    append_location_points(polygonPoints,
+                           get_location_list(svgPath,
+                                             tloc.tag,
+                                             query.step,
+                                             *itsPlugin.itsEngines.geoEngine,
+                                             itsPlugin.itsConfig.requestLimits()));
     polygonPath.push_back(polygonPoints);
   }
   else
@@ -260,8 +266,11 @@ void GridEngineQuery::getLocationDefinition(Spine::LocationPtr& loc,
                                   *itsPlugin.itsEngines.geoEngine,
                                   &svgPath);
       // convertSvgPathToPolygonPath(svgPath,polygonPath);
-      Spine::LocationList locationList =
-          get_location_list(svgPath, tloc.tag, query.step, *itsPlugin.itsEngines.geoEngine);
+      Spine::LocationList locationList = get_location_list(svgPath,
+                                                           tloc.tag,
+                                                           query.step,
+                                                           *itsPlugin.itsEngines.geoEngine,
+                                                           itsPlugin.itsConfig.requestLimits());
       std::vector<T::Coordinate> coordinates;
       for (const auto& ll : locationList)
       {
