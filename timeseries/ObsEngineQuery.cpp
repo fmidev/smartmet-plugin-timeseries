@@ -945,6 +945,10 @@ TS::TimeSeriesVectorPtr ObsEngineQuery::handleObsParametersForArea(
     unsigned int obs_result_field_index = 0;
     for (unsigned int i = 0; i < obsParameters.size(); i++)
     {
+      // A duplicate parameter uses the column of its first occurrence
+      if (obsParameters[i].duplicate)
+        continue;
+
       std::string paramname = obsParameters[i].param.name();
 
       // add data for location fields
@@ -988,7 +992,7 @@ TS::TimeSeriesVectorPtr ObsEngineQuery::handleObsParametersForArea(
                                                        query);
         observation_result_with_added_fields->push_back(std::move(time_ts));
       }
-      else if (!obsParameters[i].duplicate)
+      else
       {
         observation_result_with_added_fields->push_back(
             std::move(tsv_observation_result->at(obs_result_field_index)));
