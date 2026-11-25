@@ -194,40 +194,29 @@ void GridEngineQuery::getBBoxLocationDefinition(
   {
     // Create expanded bounding box polygon
 
-    const OGRGeometry* geom =
-        itsPlugin.itsGeometryStorage.getOGRGeometry(locCenter->area, wkbMultiPolygon);
-    std::unique_ptr<const OGRGeometry> newGeomUptr;
-    std::unique_ptr<OGRGeometry> expandedGeomUptr;
-    if (geom)
-    {
-      OGRGeometry* newGeom = geom->clone();
-      newGeomUptr.reset(newGeom);
+    auto wkt = fmt::format("MULTIPOLYGON ((({} {},{} {},{} {},{} {},{} {})))",
+                           lon1,
+                           lat1,
+                           lon1,
+                           lat2,
+                           lon2,
+                           lat2,
+                           lon2,
+                           lat1,
+                           lon1,
+                           lat1);
 
-      auto wkt = fmt::format("MULTIPOLYGON ((({} {},{} {},{} {},{} {},{} {})))",
-                             lon1,
-                             lat1,
-                             lon1,
-                             lat2,
-                             lon2,
-                             lat2,
-                             lon2,
-                             lat1,
-                             lon1,
-                             lat1);
+    // The box needs no geometry of the area at its centre: there is none at sea or abroad
+    OGRMultiPolygon box;
+    const char* p = wkt.c_str();
+    if (box.importFromWkt(&p) != OGRERR_NONE)
+      throw Fmi::Exception(BCP, "Failed to create the bounding box geometry: " + wkt);
 
-      const char* p = wkt.c_str();
-      newGeom->importFromWkt(&p);
+    std::unique_ptr<OGRGeometry> expandedGeom(
+        Fmi::OGR::expandGeometry(&box, tloc.loc->radius * 1000));
 
-      auto* expandedGeom = Fmi::OGR::expandGeometry(newGeom, tloc.loc->radius * 1000);
-      expandedGeomUptr.reset(expandedGeom);
-
-      std::string wktString = Fmi::OGR::exportToWkt(*expandedGeom);
-      convertWktMultipolygonToPolygonPath(wktString, polygonPath);
-    }
-    else
-    {
-      std::cout << "### GEOMETRY NOT FOUND\n";
-    }
+    std::string wktString = Fmi::OGR::exportToWkt(*expandedGeom);
+    convertWktMultipolygonToPolygonPath(wktString, polygonPath);
   }
 }
 

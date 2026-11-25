@@ -1,0 +1,1 @@
+GET /timeseries?starttime=200808051200&timesteps=2&bbox=24.5,60,25.5,60.5:10&precision=double&param=time,min_a(t2m),max_a(t2m),mean_a(t2m) HTTP/1.0
