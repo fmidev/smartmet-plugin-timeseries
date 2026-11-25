@@ -589,12 +589,18 @@ void Plugin::grouplocations(Spine::HTTP::Request& theRequest)
       Locus::QueryOptions opts;
       opts.SetLanguage(
           Spine::optional_string(theRequest.getParameter("lang"), itsConfig.defaultLanguage()));
-      for (const auto& loc : itsEngines.geoEngine->keywordSearch(opts, *keyword))
+      // The option is a comma separated list of keywords as without grouplocations
+      std::vector<std::string> keywords;
+      boost::algorithm::split(keywords, *keyword, boost::algorithm::is_any_of(","));
+      for (const auto& key : keywords)
       {
-        if (wkt_multipoint != "MULTIPOINT(")
-          wkt_multipoint += ",";
-        wkt_multipoint +=
-            "(" + Fmi::to_string(loc->longitude) + " " + Fmi::to_string(loc->latitude) + ")";
+        for (const auto& loc : itsEngines.geoEngine->keywordSearch(opts, key))
+        {
+          if (wkt_multipoint != "MULTIPOINT(")
+            wkt_multipoint += ",";
+          wkt_multipoint +=
+              "(" + Fmi::to_string(loc->longitude) + " " + Fmi::to_string(loc->latitude) + ")";
+        }
       }
     }
 
