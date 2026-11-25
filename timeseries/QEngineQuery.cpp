@@ -1219,6 +1219,11 @@ void QEngineQuery::areaQuery(const Query& theQuery,
                                                    paramname,
                                                    llist);
       }
+
+      // Only a WKT geometry which is not a point, a line or an area gets this far
+      if (!querydata_result)
+        throw Fmi::Exception(BCP, "Unsupported WKT geometry: " + place).disableStackTrace();
+
       if (!querydata_result->empty())
       {
         // if the value is not dependent on location inside area
