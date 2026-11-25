@@ -1,0 +1,1 @@
+GET /timeseries?param=name,utctime,t2m,model&producer=hirlam;fmiforecast&places=Helsinki&precision=double&timestep=data&starttime=201303180600&endtime=202311080000 HTTP/1.0

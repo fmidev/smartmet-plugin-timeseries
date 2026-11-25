@@ -379,7 +379,7 @@ bool GridEngineQuery::isGridEngineQuery(const AreaProducers& theProducers,
           itsPlugin.itsEngines.gridEngine->isEnabled() &&
           (strcasecmp(theQuery.forecastSource.c_str(), "grid") == 0 ||
            (theQuery.forecastSource.empty() &&
-            (((!theProducers.empty() && itsGridInterface->containsGridProducer(theQuery))) ||
+            (((!theProducers.empty() && itsGridInterface->containsGridProducer(theProducers))) ||
              (itsGridInterface->containsParameterWithGridProducer(theQuery)) ||
              (theProducers.empty() &&
               strcasecmp(itsPlugin.itsConfig.primaryForecastSource().c_str(), "grid") == 0)))));
