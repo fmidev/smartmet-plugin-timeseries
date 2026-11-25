@@ -1,0 +1,1 @@
+GET /timeseries?starttime=200808070800&timesteps=4&place=Helsinki&precision=double&param=time,MediumCloudCover,@P-7,Temperature,@P,Pressure HTTP/1.0

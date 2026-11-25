@@ -2317,6 +2317,12 @@ void parameterDetailValue(const ResultContext& ctx, const NonGridArgs& a)
       a.tsForNonGridParam.emplace_back(tsValue);
     }
   }
+  else
+  {
+    // No such parameter: the column must still exist, or the later columns would shift
+    TS::TimedValue tsValue(a.queryTime, ctx.missing_value);
+    a.tsForNonGridParam.emplace_back(tsValue);
+  }
 }
 
 // The level of the parameters
