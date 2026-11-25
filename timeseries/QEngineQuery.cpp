@@ -326,8 +326,12 @@ void QEngineQuery::resolveAreaLocations(Query& query,
 
     auto producer = selectProducer(*area_loc, query, areaproducers);
 
+    // An area without data is left as it is, the other areas are still expanded
     if (producer.empty())
-      return;
+    {
+      tloclist.emplace_back(tloc);
+      continue;
+    }
 
     auto qi = (query.origintime ? state.get(producer, *query.origintime) : state.get(producer));
 
