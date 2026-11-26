@@ -273,7 +273,8 @@ void parse_latlons(const std::optional<std::string>& latlons,
 void parse_places(const std::optional<std::string>& places,
                   Spine::HTTP::Request& theRequest,
                   std::string& wkt_multipoint,
-                  const Engine::Geonames::Engine* geoEngine)
+                  const Engine::Geonames::Engine* geoEngine,
+                  const std::string& language)
 {
   try
   {
@@ -285,7 +286,7 @@ void parse_places(const std::optional<std::string>& places,
     boost::algorithm::split(parts, *places, boost::algorithm::is_any_of(","));
     for (const auto& place : parts)
     {
-      Spine::LocationPtr loc = geoEngine->nameSearch(place, "fi");
+      Spine::LocationPtr loc = geoEngine->nameSearch(place, language);
       if (loc)
       {
         if (wkt_multipoint != "MULTIPOINT(")
@@ -583,20 +584,23 @@ void Plugin::grouplocations(Spine::HTTP::Request& theRequest)
     auto lpnn = theRequest.getParameter("lpnn");
     auto wmo = theRequest.getParameter("wmo");
 
+    // Place names are searched in the language of the request as without grouplocations
+    const std::string language =
+        Spine::optional_string(theRequest.getParameter("lang"), itsConfig.defaultLanguage());
+
     std::string wkt_multipoint = "MULTIPOINT(";
     parse_lonlats(lonlats, theRequest, wkt_multipoint);
     parse_latlons(latlons, theRequest, wkt_multipoint);
     if (places)
       theRequest.removeParameter("place");
-    parse_places(places, theRequest, wkt_multipoint, itsEngines.geoEngine.get());
+    parse_places(places, theRequest, wkt_multipoint, itsEngines.geoEngine.get(), language);
 
     // The locations of a keyword
     if (keyword)
     {
       theRequest.removeParameter("keyword");
       Locus::QueryOptions opts;
-      opts.SetLanguage(
-          Spine::optional_string(theRequest.getParameter("lang"), itsConfig.defaultLanguage()));
+      opts.SetLanguage(language);
       // The option is a comma separated list of keywords as without grouplocations
       std::vector<std::string> keywords;
       boost::algorithm::split(keywords, *keyword, boost::algorithm::is_any_of(","));
@@ -621,7 +625,7 @@ void Plugin::grouplocations(Spine::HTTP::Request& theRequest)
     parse_wmos(wmo, theRequest, wmos);
 
     Engine::Geonames::LocationOptions lopts =
-        itsEngines.geoEngine->parseLocations(fmisids, lpnns, wmos, "fi");
+        itsEngines.geoEngine->parseLocations(fmisids, lpnns, wmos, language);
     for (const auto& lopt : lopts.locations())
     {
       if (lopt.loc)
