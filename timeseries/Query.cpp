@@ -127,7 +127,7 @@ Fmi::ValueFormatterParam valueformatter_params(const Spine::HTTP::Request& req)
   opt.missingText = Spine::optional_string(req.getParameter("missingtext"), "nan");
   opt.floatField = Spine::optional_string(req.getParameter("floatfield"), "fixed");
 
-  if (Spine::optional_string(req.getParameter("format"), "") == "WXML")
+  if (Spine::optional_string(req.getParameter("format"), "") == "wxml")
     opt.missingText = "NaN";
   return opt;
 }

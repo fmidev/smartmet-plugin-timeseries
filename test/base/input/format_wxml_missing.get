@@ -1,0 +1,1 @@
+GET /timeseries?starttime=200808052200&endtime=200808052300&place=Helsinki&param=time,Temperature,PrecipitationForm&format=wxml&version=1.00 HTTP/1.0
