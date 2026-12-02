@@ -3,7 +3,7 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet timeseries plugin
 Name: %{SPECNAME}
-Version: 26.11.27
+Version: 26.12.2
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
@@ -32,17 +32,17 @@ BuildRequires: %{smartmet_boost}-devel
 BuildRequires: %{smartmet_fmt_devel}
 BuildRequires: bzip2-devel
 BuildRequires: zlib-devel
-BuildRequires: smartmet-library-timeseries-devel >= 26.11.7-2
-BuildRequires: smartmet-library-spine-devel >= 26.11.26
-BuildRequires: smartmet-library-locus-devel >= 26.10.16
-BuildRequires: smartmet-library-macgyver-devel >= 26.11.26
+BuildRequires: smartmet-library-timeseries-devel >= 26.12.2
+BuildRequires: smartmet-library-spine-devel >= 26.12.2
+BuildRequires: smartmet-library-locus-devel >= 26.12.2
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.2
 BuildRequires: smartmet-library-grid-content-devel >= 26.10.20
 BuildRequires: smartmet-library-grid-files-devel >= 26.10.20
-BuildRequires: smartmet-library-newbase-devel >= 26.10.16
+BuildRequires: smartmet-library-newbase-devel >= 26.12.2
 BuildRequires: smartmet-library-gis-devel >= 26.10.16
 BuildRequires: smartmet-engine-geonames-devel >= 26.10.16
 %if %{with observation}
-BuildRequires: smartmet-engine-observation-devel >= 26.11.5
+BuildRequires: smartmet-engine-observation-devel >= 26.12.2
 %endif
 BuildRequires: smartmet-engine-querydata-devel >= 26.11.5
 BuildRequires: smartmet-engine-gis-devel >= 26.10.16
@@ -55,11 +55,11 @@ BuildRequires: smartmet-engine-grid-devel >= 26.10.16
 Conflicts: smartmet-engine-observation < 26.11.10
 Requires: %{smartmet_fmt}
 Requires: smartmet-library-gis >= 26.10.17
-Requires: smartmet-library-locus >= 26.10.16
-Requires: smartmet-library-macgyver >= 26.11.26
-Requires: smartmet-library-newbase >= 26.10.17
-Requires: smartmet-library-spine >= 26.11.26
-Requires: smartmet-library-timeseries >= 26.11.7-2
+Requires: smartmet-library-locus >= 26.12.2
+Requires: smartmet-library-macgyver >= 26.12.2
+Requires: smartmet-library-newbase >= 26.12.2
+Requires: smartmet-library-spine >= 26.12.2
+Requires: smartmet-library-timeseries >= 26.12.2
 Requires: smartmet-engine-geonames >= 26.10.17
 Requires: smartmet-engine-querydata >= 26.11.5
 Requires: smartmet-engine-gis >= 26.10.17
@@ -74,7 +74,7 @@ Obsoletes: smartmet-brainstorm-timeseries < 16.11.1
 Obsoletes: smartmet-brainstorm-timeseries-debuginfo < 16.11.1
 #TestRequires: smartmet-utils-devel >= 26.9.3
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.26
-#TestRequires: smartmet-library-newbase-devel >= 26.10.16
+#TestRequires: smartmet-library-newbase-devel >= 26.12.2
 #TestRequires: valkey
 #TestRequires: smartmet-test-db >= 26.5.8
 #TestRequires: smartmet-test-data >= 26.10.27
@@ -85,7 +85,7 @@ Obsoletes: smartmet-brainstorm-timeseries-debuginfo < 16.11.1
 #TestRequires: smartmet-engine-gis >= 26.10.17
 #TestRequires: smartmet-engine-querydata >= 26.11.5
 %if %{with observation}
-#TestRequires: smartmet-engine-observation >= 26.11.20-2
+#TestRequires: smartmet-engine-observation >= 26.12.2
 %endif
 #TestRequires: smartmet-engine-grid >= 26.10.17
 #TestRequires: gdal312-libs
@@ -114,6 +114,15 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/plugins/timeseries.so
 
 %changelog
+* Wed Dec 2 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.2-1.fmi
+- Fixed a crash for WKT geometries which are not points, lines or areas
+- Fixed the coordinates of a path in queries with location parameters only
+- Fixed shifted columns after duplicate parameters in observation area queries; duplicate
+  location and time parameters are skipped
+- Area queries: the other areas are expanded when one area has no data and groupareas=0, a
+  grid detail parameter with an invalid index keeps its column, and grouplocations accepts
+  a list of keywords and uses both the singular and the plural location options
+
 * Fri Nov 27 2026 Andris Pavēnis <andris.pavenis@fmi.fi> 26.11.27-1.fmi
 - Add cancelation check in possibly long operations
 
