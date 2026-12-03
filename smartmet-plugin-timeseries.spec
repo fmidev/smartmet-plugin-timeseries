@@ -3,7 +3,7 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet timeseries plugin
 Name: %{SPECNAME}
-Version: 26.12.2
+Version: 26.12.3
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
@@ -32,21 +32,21 @@ BuildRequires: %{smartmet_boost}-devel
 BuildRequires: %{smartmet_fmt_devel}
 BuildRequires: bzip2-devel
 BuildRequires: zlib-devel
-BuildRequires: smartmet-library-timeseries-devel >= 26.12.2
-BuildRequires: smartmet-library-spine-devel >= 26.12.2
-BuildRequires: smartmet-library-locus-devel >= 26.12.2
-BuildRequires: smartmet-library-macgyver-devel >= 26.12.2
-BuildRequires: smartmet-library-grid-content-devel >= 26.10.20
-BuildRequires: smartmet-library-grid-files-devel >= 26.10.20
-BuildRequires: smartmet-library-newbase-devel >= 26.12.2
-BuildRequires: smartmet-library-gis-devel >= 26.10.16
-BuildRequires: smartmet-engine-geonames-devel >= 26.10.16
+BuildRequires: smartmet-library-timeseries-devel >= 26.12.3
+BuildRequires: smartmet-library-spine-devel >= 26.12.3
+BuildRequires: smartmet-library-locus-devel >= 26.12.3
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.3
+BuildRequires: smartmet-library-grid-content-devel >= 26.12.3
+BuildRequires: smartmet-library-grid-files-devel >= 26.12.3
+BuildRequires: smartmet-library-newbase-devel >= 26.12.3
+BuildRequires: smartmet-library-gis-devel >= 26.12.3
+BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
 %if %{with observation}
-BuildRequires: smartmet-engine-observation-devel >= 26.12.2
+BuildRequires: smartmet-engine-observation-devel >= 26.12.3
 %endif
-BuildRequires: smartmet-engine-querydata-devel >= 26.11.5
-BuildRequires: smartmet-engine-gis-devel >= 26.10.16
-BuildRequires: smartmet-engine-grid-devel >= 26.10.16
+BuildRequires: smartmet-engine-querydata-devel >= 26.12.3
+BuildRequires: smartmet-engine-gis-devel >= 26.12.3
+BuildRequires: smartmet-engine-grid-devel >= 26.12.3
 # obsengine can be disabled in configuration: not included intentionally
 #%if %{with observation}
 #Requires: smartmet-engine-observation >= 26.11.5
@@ -54,17 +54,17 @@ BuildRequires: smartmet-engine-grid-devel >= 26.10.16
 # Older engines throw for parameters known only to other data sources
 Conflicts: smartmet-engine-observation < 26.11.10
 Requires: %{smartmet_fmt}
-Requires: smartmet-library-gis >= 26.10.17
-Requires: smartmet-library-locus >= 26.12.2
-Requires: smartmet-library-macgyver >= 26.12.2
-Requires: smartmet-library-newbase >= 26.12.2
-Requires: smartmet-library-spine >= 26.12.2
-Requires: smartmet-library-timeseries >= 26.12.2
-Requires: smartmet-engine-geonames >= 26.10.17
-Requires: smartmet-engine-querydata >= 26.11.5
-Requires: smartmet-engine-gis >= 26.10.17
-Requires: smartmet-engine-grid >= 26.10.17
-Requires: smartmet-server >= 26.10.17
+Requires: smartmet-library-gis >= 26.12.3
+Requires: smartmet-library-locus >= 26.12.3
+Requires: smartmet-library-macgyver >= 26.12.3
+Requires: smartmet-library-newbase >= 26.12.3
+Requires: smartmet-library-spine >= 26.12.3
+Requires: smartmet-library-timeseries >= 26.12.3
+Requires: smartmet-engine-geonames >= 26.12.3-2
+Requires: smartmet-engine-querydata >= 26.12.3
+Requires: smartmet-engine-gis >= 26.12.3
+Requires: smartmet-engine-grid >= 26.12.3
+Requires: smartmet-server >= 26.12.3
 Requires: %{smartmet_boost}-filesystem
 Requires: %{smartmet_boost}-iostreams
 Requires: %{smartmet_boost}-system
@@ -74,20 +74,20 @@ Obsoletes: smartmet-brainstorm-timeseries < 16.11.1
 Obsoletes: smartmet-brainstorm-timeseries-debuginfo < 16.11.1
 #TestRequires: smartmet-utils-devel >= 26.9.3
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.26
-#TestRequires: smartmet-library-newbase-devel >= 26.12.2
+#TestRequires: smartmet-library-newbase-devel >= 26.12.3
 #TestRequires: valkey
 #TestRequires: smartmet-test-db >= 26.5.8
 #TestRequires: smartmet-test-data >= 26.10.27
 #TestRequires: smartmet-library-grid-files-test >= 26.10.27
-#TestRequires: smartmet-library-grid-content >= 26.10.27-2
-#TestRequires: smartmet-library-gis >= 26.10.17
-#TestRequires: smartmet-engine-geonames >= 26.10.17
-#TestRequires: smartmet-engine-gis >= 26.10.17
-#TestRequires: smartmet-engine-querydata >= 26.11.5
+#TestRequires: smartmet-library-grid-content >= 26.12.3
+#TestRequires: smartmet-library-gis >= 26.12.3
+#TestRequires: smartmet-engine-geonames >= 26.12.3-2
+#TestRequires: smartmet-engine-gis >= 26.12.3
+#TestRequires: smartmet-engine-querydata >= 26.12.3
 %if %{with observation}
-#TestRequires: smartmet-engine-observation >= 26.12.2
+#TestRequires: smartmet-engine-observation >= 26.12.3
 %endif
-#TestRequires: smartmet-engine-grid >= 26.10.17
+#TestRequires: smartmet-engine-grid >= 26.12.3
 #TestRequires: gdal312-libs
 #TestRequires: libwebp13
 
@@ -114,6 +114,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/plugins/timeseries.so
 
 %changelog
+* Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-1.fmi
+- Reject an unknown time zone name in tz=
+- Repackaged due to the ABI change of the date library in macgyver
+
 * Wed Dec 2 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.2-1.fmi
 - Fixed a crash for WKT geometries which are not points, lines or areas
 - Fixed the coordinates of a path in queries with location parameters only
