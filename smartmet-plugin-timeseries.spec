@@ -4,7 +4,7 @@
 Summary: SmartMet timeseries plugin
 Name: %{SPECNAME}
 Version: 26.12.3
-Release: 1%{?dist}.fmi
+Release: 2%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-timeseries
@@ -44,7 +44,7 @@ BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
 %if %{with observation}
 BuildRequires: smartmet-engine-observation-devel >= 26.12.3
 %endif
-BuildRequires: smartmet-engine-querydata-devel >= 26.12.3
+BuildRequires: smartmet-engine-querydata-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-gis-devel >= 26.12.3
 BuildRequires: smartmet-engine-grid-devel >= 26.12.3
 # obsengine can be disabled in configuration: not included intentionally
@@ -61,7 +61,7 @@ Requires: smartmet-library-newbase >= 26.12.3
 Requires: smartmet-library-spine >= 26.12.3
 Requires: smartmet-library-timeseries >= 26.12.3
 Requires: smartmet-engine-geonames >= 26.12.3-2
-Requires: smartmet-engine-querydata >= 26.12.3
+Requires: smartmet-engine-querydata >= 26.12.3-2
 Requires: smartmet-engine-gis >= 26.12.3
 Requires: smartmet-engine-grid >= 26.12.3
 Requires: smartmet-server >= 26.12.3
@@ -83,7 +83,7 @@ Obsoletes: smartmet-brainstorm-timeseries-debuginfo < 16.11.1
 #TestRequires: smartmet-library-gis >= 26.12.3
 #TestRequires: smartmet-engine-geonames >= 26.12.3-2
 #TestRequires: smartmet-engine-gis >= 26.12.3
-#TestRequires: smartmet-engine-querydata >= 26.12.3
+#TestRequires: smartmet-engine-querydata >= 26.12.3-2
 %if %{with observation}
 #TestRequires: smartmet-engine-observation >= 26.12.3
 %endif
@@ -114,6 +114,15 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/plugins/timeseries.so
 
 %changelog
+* Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-2.fmi
+- Output all observation blocks of a request
+- Check the location limit while a path is expanded
+- Do not send a querydata producer to the grid engine after a grid producer
+- Fixed grid queries of a bounding box with a radius outside the known areas
+- Use NaN as the missing value text of format=wxml
+- Search grouplocations place names in the language of the request
+- Rebuilt for the engine-querydata API change
+
 * Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-1.fmi
 - Reject an unknown time zone name in tz=
 - Repackaged due to the ABI change of the date library in macgyver
