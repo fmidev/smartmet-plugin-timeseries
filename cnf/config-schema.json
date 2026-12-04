@@ -1,0 +1,257 @@
+{
+  "schema": "smartmet-config-schema/1",
+  "module": "plugins.timeseries",
+  "package": "smartmet-plugin-timeseries",
+  "format": "libconfig",
+  "doc": "TimeSeries plugin: point and area time series from querydata, grid and observation data.",
+  "defs": {
+    "postgisTable": {
+      "type": "group",
+      "settings": {
+        "name": {
+          "type": "string",
+          "doc": "Source name."
+        },
+        "server": {
+          "type": "string",
+          "doc": "PostGIS server (pgname)."
+        },
+        "schema": {
+          "type": "string"
+        },
+        "table": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "root": {
+    "type": "group",
+    "settings": {
+      "locale": {
+        "type": "string",
+        "mandatory": true,
+        "doc": "Default locale, for example fi_FI."
+      },
+      "language": {
+        "type": "string",
+        "mandatory": true,
+        "doc": "Default language code."
+      },
+      "url": {
+        "type": "string",
+        "default": "/timeseries"
+      },
+      "timeformat": {
+        "type": "string",
+        "default": "iso"
+      },
+      "expires": {
+        "type": "int",
+        "default": 60,
+        "min": 0,
+        "unit": "seconds"
+      },
+      "observation_disabled": {
+        "type": "bool",
+        "default": false
+      },
+      "gridengine_disabled": {
+        "type": "bool",
+        "default": false
+      },
+      "primaryForecastSource": {
+        "type": "string",
+        "default": "",
+        "doc": "grid or querydata: the source of producer=default requests."
+      },
+      "prevent_observation_database_query": {
+        "type": "bool",
+        "default": false
+      },
+      "maxdistance": {
+        "type": "float",
+        "defaultDoc": "60 km",
+        "unit": "km",
+        "doc": "Default maximum distance of locations to data."
+      },
+      "maxradius": {
+        "type": "float",
+        "default": 0.0,
+        "unit": "km",
+        "doc": "Largest radius of a radius query; 0 for no limit."
+      },
+      "request_limits": {
+        "type": "group",
+        "doc": "0 for no limit.",
+        "settings": {
+          "maxlocations": {
+            "type": "int",
+            "default": 0,
+            "min": 0
+          },
+          "maxparameters": {
+            "type": "int",
+            "default": 0,
+            "min": 0
+          },
+          "maxtimes": {
+            "type": "int",
+            "default": 50000,
+            "min": 0
+          },
+          "maxlevels": {
+            "type": "int",
+            "default": 0,
+            "min": 0
+          },
+          "maxelements": {
+            "type": "int",
+            "default": 0,
+            "min": 0,
+            "doc": "locations*parameters*times*levels"
+          }
+        }
+      },
+      "cache": {
+        "type": "group",
+        "settings": {
+          "timeseries_size": {
+            "type": "int64",
+            "default": 10000,
+            "doc": "Size of the time series cache; write as 10000L: a plain int stops the plugin (libconfig does not convert int to int64)."
+          },
+          "memory_bytes": {
+            "type": "int64",
+            "removed": "no longer read since smartmet-plugin-timeseries 21.9.21: the internal query cache was removed, responses are cached by the frontend using ETags"
+          },
+          "filesystem_bytes": {
+            "type": "int64",
+            "removed": "no longer read since smartmet-plugin-timeseries 21.9.21: the internal query cache was removed, responses are cached by the frontend using ETags"
+          },
+          "directory": {
+            "type": "string",
+            "removed": "no longer read since smartmet-plugin-timeseries 21.9.21: the internal query cache was removed, responses are cached by the frontend using ETags"
+          }
+        }
+      },
+      "wxml": {
+        "type": "group",
+        "settings": {
+          "timestring": {
+            "type": "string",
+            "default": "%Y-%b-%dT%H:%M:%S"
+          },
+          "version": {
+            "type": "string",
+            "default": "2.00"
+          },
+          "schema": {
+            "type": "string",
+            "defaultDoc": "http://services.weatherproof.fi/schemas/pointweather_<version>.xsd"
+          },
+          "formattype": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      },
+      "xml": {
+        "type": "group",
+        "settings": {
+          "tag": {
+            "type": "string",
+            "defaultDoc": "empty",
+            "doc": "Element name of the rows of xml output."
+          }
+        }
+      },
+      "precision": {
+        "type": "group",
+        "doc": "Named precisions; the first of enabled is the default.",
+        "settings": {
+          "enabled": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "mandatory": true,
+            "doc": "Precisions in use; each must have a group."
+          }
+        },
+        "map": {
+          "node": {
+            "type": "group",
+            "doc": "Precisions (decimals) by parameter name; invalid values are reported and skipped.",
+            "settings": {
+              "default": {
+                "type": "int",
+                "default": 0,
+                "doc": "Precision of parameters not listed."
+              }
+            },
+            "map": {
+              "node": {
+                "type": "int"
+              }
+            }
+          }
+        }
+      },
+      "geometry_tables": {
+        "type": "group",
+        "doc": "PostGIS geometries of the locations; the top level values are defaults of additional_tables.",
+        "settings": {
+          "name": {
+            "type": "string"
+          },
+          "server": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "additional_tables": {
+            "type": "list",
+            "items": {
+              "$ref": "postgisTable"
+            }
+          }
+        }
+      },
+      "defaultGridGeometries": {
+        "type": "array",
+        "items": {
+          "type": "int",
+          "min": 0
+        },
+        "doc": "Default grid geometry ids. Without this setting defaultProducerMappingName and parameterAliasFiles are not read either."
+      },
+      "defaultProducerMappingName": {
+        "type": "string",
+        "default": "",
+        "doc": "Grid producer mapping name."
+      },
+      "parameterAliasFiles": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "doc": "Grid parameter alias files, relative to this file."
+      },
+      "ignoreGridGeometriesWhenPreloadReady": {
+        "type": "bool",
+        "removed": "no longer read since smartmet-plugin-timeseries 22.12.2 (2022-11-30): the grid engine no longer supports preload checking"
+      }
+    }
+  }
+}
